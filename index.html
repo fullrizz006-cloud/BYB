@@ -93,12 +93,12 @@ button{font:inherit;cursor:pointer;border-radius:6px}
 <div id="lw"><label>Lunch length (minutes)<input id="lm" type="number" min="10" value="40"></label>
 <p style="margin:0 0 6px;font-size:.86rem;color:var(--mute)">Lunch time on each college day</p>
 <div class="r2" id="lunches"></div></div></fieldset>
-<fieldset><legend>Morning and bus</legend>
+<fieldset><legend>Morning and Bus</legend>
 <div class="r2">
 <label>Wake-up time<input id="wu" type="time" value="06:00"></label>
 <label>Bus leaves your stop<input id="bd" type="time" value="07:45"></label>
 <label>Bus ride (minutes)<input id="br" type="number" min="5" value="50"></label>
-<label>Walk to bus stop (min)<input id="wk" type="number" min="0" value="10"></label>
+<label>Walk to Bus Stop (min)<input id="wk" type="number" min="0" value="10"></label>
 <label>Getting ready (min)<input id="rd" type="number" min="10" value="45"></label>
 <label>Breakfast (min)<input id="bf" type="number" min="5" value="20"></label>
 
@@ -138,7 +138,7 @@ var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"
 var COL={alarm:"#e4572e",meal:"#d98e04",trav:"#0b7285",class:"#3b5bdb",study:"#7048e8",fit:"#d6336c",free:"#2f9e6e",brk:"#12b0a0",base:"#6b7a99",work:"#9c36b5",sleep:"#33415f"};
 var $=function(i){return document.getElementById(i)};
 var ICON={alarm:"⏰",meal:"🍽️",trav:"🚌",class:"🎓",study:"📚",fit:"💪",free:"🎧",brk:"☕",base:"✨",work:"🧩",sleep:"😴"};
-var QUOTES=["Small steps still finish the semester.","Show up today, thank yourself tomorrow.","Plan the day, then enjoy the day.","Sleep is part of the syllabus.","You do not need perfect, you need consistent.","Be the student your future self brags about."];
+var QUOTES=["Small steps still finish the semester.","Show up today, thank yourself tomorrow.","Plan the day, then enjoy the day.","Sleep is part of the syllabus.","You do not need to be perfect, only consistent.","Be the student your future self brags about."];
 DAYS.forEach(function(d,i){var l=document.createElement("label");l.innerHTML='<input type="checkbox" value="'+i+'"'+(i<5?" checked":"")+'><span>'+d.slice(0,3)+'</span>';$("cd").appendChild(l)});
 function addRow(box,cls,n,a,b,type){
   var r=document.createElement("div");r.className=cls;
@@ -195,7 +195,7 @@ function generate(){
   };
   // college day
   var alarmC=wu,slack=bd-walk-bf-rd-wu,ms=slack>=20?Math.min(slack,90):0,bedC=bt<alarmC?bt+1440:bt;
-  if(slack<0){err.textContent="To catch the bus you need to wake up by "+fmt(bd-walk-bf-rd)+" or earlier.";return}
+  if(slack<0){err.textContent="To catch the Bus you need to wake up by "+fmt(bd-walk-bf-rd)+" or earlier.";return}
   if(bedC-alarmC>1440||alarmC<0){err.textContent="Check your bus, walk and getting-ready times.";return}
   var home=bb+bk;
   var mkC=function(lt){var C=mk(),W=C.W;
@@ -203,15 +203,15 @@ function generate(){
   if(ms>0)C.add(alarmC+rd,ms,"Morning study","study");
   C.add(alarmC+rd+ms,bf,"Breakfast","meal");
   if(slack-ms>=10)C.add(alarmC+rd+ms+bf,slack-ms,"Relax and pack your bag","base");
-  C.add(bd-walk,walk,"Walk to bus stop","trav");
+  C.add(bd-walk,walk,"Walk to Bus Stop","trav");
   C.add(bd,ride,"Bus to college (revise notes or relax)","trav");
   var arr=bd+ride;
-  if(arr>cs)W.push("Your bus reaches college at "+fmt(arr)+", after college starts at "+fmt(cs)+".");
+  if(arr>cs)W.push("Your Bus reaches college at "+fmt(arr)+", after college starts at "+fmt(cs)+".");
   else C.add(arr,cs-arr,"Reach college and settle in","base");
   cl.forEach(function(c){C.add(c.s,c.e-c.s,c.n,"class",true)});
   if(lu)C.add(lt,lm,"Lunch","meal",true);
   gaps(C,cs,ce).forEach(function(g){C.add(g[0],g[1]-g[0],"At college","class")});
-  if(bb>ce)C.add(ce,bb-ce,"Clubs, library or wait for bus","free");
+  if(bb>ce)C.add(ce,bb-ce,"Clubs, library or wait for the Bus","free");
   C.add(bb,bk,"Bus home","trav");
   C.add(home,30,"Freshen up and snack","base");
   common(C,alarmC,bedC);
@@ -233,7 +233,7 @@ function generate(){
   var first=function(P,t,min){var x=P.B.filter(function(b){return b.t===t&&b.s>=(min||0)}).sort(function(a,b){return a.s-b.s})[0];return x&&x.s};
   var firstClass=cl.length?cl[0].s:cs;
   var al=function(P,list){return list.filter(function(a){return a[1]!=null}).sort(function(x,y){return x[1]-y[1]})};
-  var AC=al(C,tk.map(function(t){return[t.n+" in 10 minutes",t.s-10]}).concat([["Wake-up alarm",alarmC],["Backup alarm",alarmC+5],["Leave home for the bus",bd-walk],["Before college starts",cs-10],["Before bus home",bb-10],["Study reminder",first(C,"study",home)],["Wind-down and bedtime reminder",bedC-30]]));
+  var AC=al(C,tk.map(function(t){return[t.n+" in 10 minutes",t.s-10]}).concat([["Wake-up alarm",alarmC],["Backup alarm",alarmC+5],["Leave home for the Bus",bd-walk],["Before college starts",cs-10],["Before Bus Home",bb-10],["Study reminder",first(C,"study",home)],["Wind-down and bedtime reminder",bedC-30]]));
   var AE=al(E,tk.map(function(t){return[t.n+" in 10 minutes",t.s-10]}).concat([["Wake-up alarm",alarmW],["Study reminder",first(E,"study")],["Bedtime reminder",bedW-30]]));
   S={wa:wa,cd:cd,Cs:Cs,C:{P:C,al:AC},E:{P:E,al:AE}};
   S.info=[$("nm").value.trim()||"Student",[$("yr").value,$("mj").value.trim(),$("dp").value.trim()].filter(Boolean).join(" · ")];
@@ -243,7 +243,7 @@ function generate(){
 function render(){
   var out=$("out");out.innerHTML="";
   var h=document.createElement("div");h.className="hello";
-  var h2=document.createElement("h2");h2.textContent="Hi "+S.info[0]+" 👋";var p=document.createElement("p");p.textContent=S.info[1];
+  var h2=document.createElement("h2");h2.textContent="Hi "+S.info[0]+" 🖖";var p=document.createElement("p");p.textContent=S.info[1];
   h.appendChild(h2);h.appendChild(p);
   var qt=document.createElement("p");qt.className="quote";qt.textContent="“"+QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length]+"”";h.appendChild(qt);out.appendChild(h);
   var tabs=document.createElement("div");tabs.className="tabs";tabs.setAttribute("role","tablist");
@@ -253,9 +253,13 @@ function render(){
   var box=document.createElement("div");box.className="al";
   var t=document.createElement("h3");t.textContent="⏰ Set these alarms on your phone";box.appendChild(t);
   D.al.forEach(function(a){var r=document.createElement("div"),l=document.createElement("span"),b=document.createElement("b");l.textContent=a[0];b.textContent=fmt(a[1]);r.appendChild(l);
-    if(/Android/i.test(navigator.userAgent)){var m=((a[1]%1440)+1440)%1440,k=document.createElement("a");k.textContent="Set";k.style.cssText="margin-left:8px;font-weight:700;color:var(--deep)";k.href="intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR="+Math.floor(m/60)+";i.android.intent.extra.alarm.MINUTES="+(m%60)+";S.android.intent.extra.alarm.MESSAGE="+encodeURIComponent(a[0])+";end";b.appendChild(k)}
+    if(/Android/i.test(navigator.userAgent)){var m=((a[1]%1440)+1440)%1440,k=document.createElement("a");k.textContent="Set";k.style.cssText="margin-left:10px;padding:3px 12px;border-radius:99px;font-weight:700;background:var(--brand);color:var(--brand-ink);text-decoration:none";k.href=alarmUrl(a);b.appendChild(k)}
     r.appendChild(b);box.appendChild(r)});
-  var ib=document.createElement("button");ib.type="button";ib.className="ghost";ib.style.marginTop="10px";ib.textContent="Add all alarms to my phone calendar (.ics)";ib.onclick=downloadIcs;box.appendChild(ib);
+  var droid=/Android/i.test(navigator.userAgent);
+  if(droid&&D.al.length){var ix=0,nb=document.createElement("button");nb.type="button";nb.className="go";nb.style.marginTop="12px";
+    var lab=function(){nb.textContent=ix<D.al.length?"Set next alarm ("+(ix+1)+" of "+D.al.length+"): "+D.al[ix][0]+" at "+fmt(D.al[ix][1]):"All alarms sent to your Clock app ✓"};
+    lab();nb.onclick=function(){if(ix>=D.al.length)return;var u=alarmUrl(D.al[ix]);ix++;lab();location.href=u};box.appendChild(nb)}
+  else{var nt=document.createElement("p");nt.style.cssText="margin:10px 0 0;font-size:.85rem;color:var(--mute)";nt.textContent="This device does not let websites set Clock alarms. Open your Clock app and set these times. On an Android phone you get a Set button for each alarm.";box.appendChild(nt)}
   if(S.wa)out.appendChild(box);
   var now=new Date(),nm=now.getHours()*60+now.getMinutes(),isToday=active===(now.getDay()+6)%7;
   var ul=document.createElement("ul");ul.className="tl";
@@ -270,9 +274,10 @@ function render(){
   var w=P.W.filter(function(v,i,a){return a.indexOf(v)===i}).slice(0,5);
   if(w.length){var d=document.createElement("div");d.className="tip";d.textContent="Heads up: "+w.join(" ");out.appendChild(d)}
   var n=document.createElement("div");n.className="tip";
-  n.textContent=(S.wa?"On Android, tap Set next to a time to open your Clock app with it filled in. On any phone, the calendar button adds repeating reminders. A web page cannot ring alarms silently on its own. ":"")+"The outlined block is what you should be doing right now.";
+  n.textContent=(S.wa?"On Android, tap Set to open your Clock app with the time filled in, then confirm it there. ":"")+"The outlined block is what you should be doing right now.";
   out.appendChild(n);
 }
+function alarmUrl(a){var m=((a[1]%1440)+1440)%1440;return "intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR="+Math.floor(m/60)+";i.android.intent.extra.alarm.MINUTES="+(m%60)+";S.android.intent.extra.alarm.MESSAGE="+encodeURIComponent(a[0])+";end"}
 function downloadIcs(){
   var BD=["MO","TU","WE","TH","FR","SA","SU"],d0=new Date(),ds=d0.getFullYear()+("0"+(d0.getMonth()+1)).slice(-2)+("0"+d0.getDate()).slice(-2);
   var cd=S.cd,we=[0,1,2,3,4,5,6].filter(function(i){return cd.indexOf(i)<0});
