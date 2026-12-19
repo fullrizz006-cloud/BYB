@@ -253,13 +253,9 @@ function render(){
   var box=document.createElement("div");box.className="al";
   var t=document.createElement("h3");t.textContent="⏰ Set these alarms on your phone";box.appendChild(t);
   D.al.forEach(function(a){var r=document.createElement("div"),l=document.createElement("span"),b=document.createElement("b");l.textContent=a[0];b.textContent=fmt(a[1]);r.appendChild(l);
-    if(/Android/i.test(navigator.userAgent)){var m=((a[1]%1440)+1440)%1440,k=document.createElement("a");k.textContent="Set";k.style.cssText="margin-left:10px;padding:3px 12px;border-radius:99px;font-weight:700;background:var(--brand);color:var(--brand-ink);text-decoration:none";k.href=alarmUrl(a);b.appendChild(k)}
+    
     r.appendChild(b);box.appendChild(r)});
-  var droid=/Android/i.test(navigator.userAgent);
-  if(droid&&D.al.length){var ix=0,nb=document.createElement("button");nb.type="button";nb.className="go";nb.style.marginTop="12px";
-    var lab=function(){nb.textContent=ix<D.al.length?"Set next alarm ("+(ix+1)+" of "+D.al.length+"): "+D.al[ix][0]+" at "+fmt(D.al[ix][1]):"All alarms sent to your Clock app ✓"};
-    lab();nb.onclick=function(){if(ix>=D.al.length)return;var u=alarmUrl(D.al[ix]);ix++;lab();location.href=u};box.appendChild(nb)}
-  else{var nt=document.createElement("p");nt.style.cssText="margin:10px 0 0;font-size:.85rem;color:var(--mute)";nt.textContent="This device does not let websites set Clock alarms. Open your Clock app and set these times. On an Android phone you get a Set button for each alarm.";box.appendChild(nt)}
+  var nt=document.createElement("p");nt.style.cssText="margin:10px 0 0;font-size:.85rem;color:var(--mute)";nt.textContent="Open your phone's Clock app and set these times.";box.appendChild(nt);
   if(S.wa)out.appendChild(box);
   var now=new Date(),nm=now.getHours()*60+now.getMinutes(),isToday=active===(now.getDay()+6)%7;
   var ul=document.createElement("ul");ul.className="tl";
@@ -274,7 +270,7 @@ function render(){
   var w=P.W.filter(function(v,i,a){return a.indexOf(v)===i}).slice(0,5);
   if(w.length){var d=document.createElement("div");d.className="tip";d.textContent="Heads up: "+w.join(" ");out.appendChild(d)}
   var n=document.createElement("div");n.className="tip";
-  n.textContent=(S.wa?"On Android, tap Set to open your Clock app with the time filled in, then confirm it there. ":"")+"The outlined block is what you should be doing right now.";
+  n.textContent="The outlined block is what you should be doing right now.";
   out.appendChild(n);
 }
 function alarmUrl(a){var m=((a[1]%1440)+1440)%1440;return "intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR="+Math.floor(m/60)+";i.android.intent.extra.alarm.MINUTES="+(m%60)+";S.android.intent.extra.alarm.MESSAGE="+encodeURIComponent(a[0])+";end"}
