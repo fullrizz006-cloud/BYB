@@ -14,16 +14,16 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#081a1c;--surface:#102a2d;--ink:#e4f4f4;--mute:#8fb4b6;--line:#1f4448;--brand:#7bc4c4;--brand-ink:#0b2b2e;--deep:#7bc4c4;--alarm:#ff8a65;--err:#ff8a7a}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:linear-gradient(180deg,color-mix(in srgb,var(--brand) 40%,var(--bg)),var(--bg) 320px) var(--bg) no-repeat;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
+body{margin:0;background:radial-gradient(800px 380px at 88% -4%,color-mix(in srgb,#b6a8ff 40%,transparent),transparent),linear-gradient(180deg,color-mix(in srgb,var(--brand) 40%,var(--bg)),var(--bg) 320px) var(--bg) no-repeat;color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif}
 h1,h2,h3{font-family:"Outfit","DM Sans",sans-serif;margin:0;line-height:1.1}
 .wrap{max-width:1040px;margin:0 auto;padding:26px 16px 60px}
-header{margin-bottom:20px}
-h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em}
-h1 span{color:var(--deep)}
-header p{color:var(--mute);margin:8px 0 0;max-width:58ch}
+header{margin-bottom:20px;position:relative;overflow:hidden;border-radius:24px;padding:28px 22px;background:linear-gradient(135deg,#7bc4c4 0%,#5fb3c9 50%,#a99bff 100%);color:#062f33;box-shadow:0 18px 40px -18px rgba(11,109,112,.6)}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-.02em;color:#062f33}
+h1 span{background:#fff;color:#0b6d70;padding:0 .22em;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
+header p{color:#0b3a3e;margin:10px 0 0;max-width:58ch;font-weight:500}
 .grid{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:20px;align-items:start}
 @media(max-width:820px){.grid{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 14px 34px -18px rgba(11,109,112,.45)}
 fieldset{border:0;padding:0;margin:0 0 18px}
 legend{font-family:"Outfit",sans-serif;font-weight:600;font-size:1.08rem;padding:0;margin-bottom:8px}
 label{display:block;font-size:.86rem;color:var(--mute);margin-bottom:10px}
@@ -40,32 +40,39 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .chips input:checked+span{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
 .chips input:focus-visible+span{outline:3px solid var(--deep)}
 button{font:inherit;cursor:pointer;border-radius:6px}
-.go{width:100%;padding:13px;border:0;background:var(--brand);color:var(--brand-ink);font-weight:700;font-size:1.02rem}
+.go{width:100%;padding:14px;border:0;background:linear-gradient(135deg,#7bc4c4,#b6a8ff);color:#06282b;font-weight:800;font-size:1.05rem;border-radius:14px;box-shadow:0 10px 24px -10px rgba(111,92,230,.7);transition:transform .15s}.go:hover{transform:translateY(-2px)}
 .ghost{background:none;border:1px dashed var(--line);color:var(--mute);padding:6px 10px;font-size:.85rem}
 .x{background:none;border:0;color:var(--mute);font-size:1.1rem}
 #err{color:var(--err);font-size:.9rem;margin:10px 0 0;min-height:1em}
 .empty{color:var(--mute);padding:30px 6px;text-align:center}
 .hello h2{font-size:1.7rem}.hello p{margin:4px 0 14px;color:var(--mute)}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}
-.tabs button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:7px 13px;white-space:nowrap}
+.tabs button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:8px 15px;white-space:nowrap;border-radius:99px}
 .tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--deep);font-weight:700}
-.al{border:2px solid var(--alarm);border-radius:10px;padding:12px 14px;margin-bottom:14px}
+.al{border:2px solid var(--alarm);border-radius:16px;padding:12px 14px;margin-bottom:14px;background:color-mix(in srgb,var(--alarm) 8%,var(--surface))}
 .al h3{font-size:1.05rem;margin-bottom:8px;color:var(--alarm)}
 .al div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-top:1px dashed var(--line);font-size:.93rem}
 .al div:first-of-type{border-top:0}
 .al b{font-variant-numeric:tabular-nums}
 .tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 12px;margin-bottom:5px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));border-radius:0 8px 8px 0}
-.tl li.now{outline:2px solid var(--ink)}
+.tl li{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 12px;margin-bottom:5px;border-left:5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));border-radius:0 14px 14px 0}
+.tl li.now{outline:2px solid var(--deep);animation:pulse 2s infinite}
 .tl .t{font-size:.82rem;color:var(--mute);font-variant-numeric:tabular-nums}
 .tl small{color:var(--mute);margin-left:6px}
 @media(max-width:480px){.tl li{grid-template-columns:1fr;gap:0}}
+.deco{position:absolute;right:16px;top:12px;font-size:1.6rem;letter-spacing:.3em;opacity:.9;transform:rotate(-6deg)}
+@media(max-width:560px){.deco{display:none}}
+.hello .quote{font-style:italic;color:var(--deep);margin:-6px 0 14px;font-weight:500}
+.tl li.now .t::after{content:" · NOW";font-weight:700;color:var(--alarm)}
+@keyframes pulse{50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--brand) 25%,transparent)}}
+@media(prefers-reduced-motion:reduce){.tl li.now{animation:none}.go{transition:none}}
 .tip{margin-top:14px;padding:12px;border:1px dashed var(--line);border-radius:8px;font-size:.9rem;color:var(--mute)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
+<div class="deco" aria-hidden="true">🎒 ☕ 📚 🚌 💪</div>
 <h1>Beyond the <span>Bell</span></h1>
 <p>Enter your bus, classes and routine. It plans your whole day, from the first alarm to bedtime, and gives you alarm times if you want them.</p>
 </header>
@@ -81,13 +88,20 @@ button{font:inherit;cursor:pointer;border-radius:6px}
 <fieldset><legend>Alarms</legend><label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:.95rem;margin:0"><input id="alm" type="checkbox" checked style="width:auto;margin:0"> Show my alarm times</label></fieldset>
 <fieldset><legend>College days</legend>
 <div class="chips" id="cd"></div></fieldset>
+<fieldset><legend>Lunch (optional)</legend>
+<label style="display:flex;gap:8px;align-items:center;color:var(--ink);font-size:.95rem"><input id="lu" type="checkbox" checked style="width:auto;margin:0"> I have a lunch break</label>
+<div id="lw"><label>Lunch length (minutes)<input id="lm" type="number" min="10" value="40"></label>
+<p style="margin:0 0 6px;font-size:.86rem;color:var(--mute)">Lunch time on each college day</p>
+<div class="r2" id="lunches"></div></div></fieldset>
 <fieldset><legend>Morning and bus</legend>
 <div class="r2">
+<label>Wake-up time<input id="wu" type="time" value="06:00"></label>
 <label>Bus leaves your stop<input id="bd" type="time" value="07:45"></label>
 <label>Bus ride (minutes)<input id="br" type="number" min="5" value="50"></label>
 <label>Walk to bus stop (min)<input id="wk" type="number" min="0" value="10"></label>
 <label>Getting ready (min)<input id="rd" type="number" min="10" value="45"></label>
 <label>Breakfast (min)<input id="bf" type="number" min="5" value="20"></label>
+
 </div></fieldset>
 <fieldset><legend>College timing</legend>
 <div class="r2">
@@ -95,23 +109,24 @@ button{font:inherit;cursor:pointer;border-radius:6px}
 <label>College ends<input id="ce" type="time" value="16:00"></label>
 <label>Bus back leaves college<input id="bb" type="time" value="16:15"></label>
 <label>Return ride (minutes)<input id="bk" type="number" min="5" value="50"></label>
-<label>Lunch time<input id="ln" type="time" value="13:00"></label>
-<label>Lunch (minutes)<input id="lm" type="number" min="10" value="40"></label>
+
+
 </div></fieldset>
-<fieldset><legend>Your classes</legend>
-<div id="cls"></div>
-<button class="ghost" id="addc" type="button">Add class</button></fieldset>
-<fieldset><legend>Evening and night</legend>
+
+<fieldset><legend>Evening: activities and other work</legend>
+<div id="tks"></div>
+<button class="ghost" id="addt" type="button" style="margin-bottom:12px">Add activity (gym, club, job, chores)</button>
 <div class="r2">
 <label>Study hours per day<input id="sh" type="number" min="0" max="8" step="0.5" value="2"></label>
 
-<label>Dinner time<input id="dn" type="time" value="20:30"></label>
-<label>Bedtime<input id="bt" type="time" value="23:00"></label>
-<label>Weekend wake-up<input id="ww" type="time" value="08:00"></label>
+
+
+
 </div></fieldset>
-<fieldset><legend>Other work (gym, club, part-time job, chores)</legend>
-<div id="tks"></div>
-<button class="ghost" id="addt" type="button">Add other work</button></fieldset>
+<fieldset><legend>Night</legend>
+<div class="r2"><label>Dinner time<input id="dn" type="time" value="20:30"></label>
+<label>Bedtime<input id="bt" type="time" value="23:00"></label></div></fieldset>
+<label style="margin-bottom:18px">Weekend wake-up time<input id="ww" type="time" value="08:00"></label>
 <button class="go" id="gen" type="button">Plan my day</button>
 <p id="err" role="alert"></p>
 </div>
@@ -122,17 +137,23 @@ button{font:inherit;cursor:pointer;border-radius:6px}
 var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
 var COL={alarm:"#e4572e",meal:"#d98e04",trav:"#0b7285",class:"#3b5bdb",study:"#7048e8",fit:"#d6336c",free:"#2f9e6e",brk:"#12b0a0",base:"#6b7a99",work:"#9c36b5",sleep:"#33415f"};
 var $=function(i){return document.getElementById(i)};
+var ICON={alarm:"⏰",meal:"🍽️",trav:"🚌",class:"🎓",study:"📚",fit:"💪",free:"🎧",brk:"☕",base:"✨",work:"🧩",sleep:"😴"};
+var QUOTES=["Small steps still finish the semester.","Show up today, thank yourself tomorrow.","Plan the day, then enjoy the day.","Sleep is part of the syllabus.","You do not need perfect, you need consistent.","Be the student your future self brags about."];
 DAYS.forEach(function(d,i){var l=document.createElement("label");l.innerHTML='<input type="checkbox" value="'+i+'"'+(i<5?" checked":"")+'><span>'+d.slice(0,3)+'</span>';$("cd").appendChild(l)});
 function addRow(box,cls,n,a,b,type){
   var r=document.createElement("div");r.className=cls;
   r.innerHTML='<input aria-label="Name" placeholder="'+(type==="c"?"Subject":"Task")+'"><input aria-label="Start" type="time"><input aria-label="'+(type==="c"?"End":"Minutes")+'" type="'+(type==="c"?"time":"number")+'"'+(type==="c"?"":' min="10" step="5"')+'><button class="x" type="button" aria-label="Remove">×</button>';
   r.children[0].value=n||"";r.children[1].value=a||"";r.children[2].value=b||"";
   r.children[3].onclick=function(){r.remove()};$(box).appendChild(r)}
-$("addc").onclick=function(){addRow("cls","crow","","","","c")};
+function buildLunch(){var box=$("lunches"),old={};box.querySelectorAll("input").forEach(function(x){old[x.dataset.d]=x.value});box.innerHTML="";
+  $("cd").querySelectorAll("input").forEach(function(c){if(!c.checked)return;var l=document.createElement("label");l.textContent=DAYS[+c.value];var i=document.createElement("input");i.type="time";i.dataset.d=c.value;i.value=old[c.value]||"13:00";l.appendChild(i);box.appendChild(l)})}
+$("cd").addEventListener("change",buildLunch);buildLunch();
+$("lu").addEventListener("change",function(){$("lw").hidden=!this.checked});
+
 $("addt").onclick=function(){addRow("tks","trow","","","60","t")};
-addRow("cls","crow","Data Structures","09:00","10:00","c");
-addRow("cls","crow","Mathematics","10:00","11:00","c");
-addRow("cls","crow","Lab","11:15","12:45","c");
+
+
+
 addRow("tks","trow","Gym","18:30","60","t");
 addRow("tks","trow","Club meeting","17:45","40","t");
 
@@ -156,57 +177,65 @@ function fill(P,from,to,study,wo,freeL){
 var S=null,active=0;
 function generate(){
   var err=$("err");err.textContent="";
-  var ids=["bd","cs","ce","bb","ln","dn","bt","ww"];
+  var ids=["wu","bd","cs","ce","bb","dn","bt","ww"];
   for(var i=0;i<ids.length;i++)if(!$(ids[i]).value){err.textContent="Please fill in all the time fields.";return}
   var n=function(i){return parseFloat($(i).value)||0};var wa=$("alm").checked;
   var cd=[];$("cd").querySelectorAll("input").forEach(function(x){if(x.checked)cd.push(+x.value)});
   var cl=[],tk=[];
-  $("cls").querySelectorAll(".crow").forEach(function(r){var a=r.children[1].value,b=r.children[2].value;if(a&&b&&t2m(b)>t2m(a))cl.push({n:r.children[0].value.trim()||"Class",s:t2m(a),e:t2m(b)})});
+  
   $("tks").querySelectorAll(".trow").forEach(function(r){var m=parseInt(r.children[2].value);if(r.children[1].value&&m>0)tk.push({n:r.children[0].value.trim()||"Other work",s:t2m(r.children[1].value),m:m})});
   cl.sort(function(a,b){return a.s-b.s});
+  var lun={};$("lunches").querySelectorAll("input").forEach(function(x){lun[x.dataset.d]=x.value?t2m(x.value):13*60});
   var bd=t2m($("bd").value),walk=n("wk"),bf=n("bf"),rd=n("rd"),ride=n("br"),cs=t2m($("cs").value),ce=t2m($("ce").value),bb=t2m($("bb").value),bk=n("bk");
-  var lt=t2m($("ln").value),lm=n("lm"),dn=t2m($("dn").value),bt=t2m($("bt").value),sh=n("sh")*60,wo=0;
+  var lm=n("lm"),lu=$("lu").checked,wu=t2m($("wu").value),dn=t2m($("dn").value),bt=t2m($("bt").value),sh=n("sh")*60,wo=0;
   var common=function(P,alarm,bed){
     P.add(dn,40,"Dinner","meal",true);
     tk.forEach(function(t){P.add(t.s,t.m,t.n,/gym|workout|sport|run/i.test(t.n)?"fit":"work",true)});
     P.add(bed-30,30,"Wind down, no screens","base");
   };
   // college day
-  var alarmC=bd-walk-bf-rd,bedC=bt<alarmC?bt+1440:bt,C=mk(),W=C.W;
+  var alarmC=wu,slack=bd-walk-bf-rd-wu,ms=slack>=20?Math.min(slack,90):0,bedC=bt<alarmC?bt+1440:bt;
+  if(slack<0){err.textContent="To catch the bus you need to wake up by "+fmt(bd-walk-bf-rd)+" or earlier.";return}
   if(bedC-alarmC>1440||alarmC<0){err.textContent="Check your bus, walk and getting-ready times.";return}
+  var home=bb+bk;
+  var mkC=function(lt){var C=mk(),W=C.W;
   C.add(alarmC,rd,wa?"Alarm rings: wake up and get ready":"Wake up and get ready","alarm");
-  C.add(alarmC+rd,bf,"Breakfast","meal");
+  if(ms>0)C.add(alarmC+rd,ms,"Morning study","study");
+  C.add(alarmC+rd+ms,bf,"Breakfast","meal");
+  if(slack-ms>=10)C.add(alarmC+rd+ms+bf,slack-ms,"Relax and pack your bag","base");
   C.add(bd-walk,walk,"Walk to bus stop","trav");
   C.add(bd,ride,"Bus to college (revise notes or relax)","trav");
   var arr=bd+ride;
   if(arr>cs)W.push("Your bus reaches college at "+fmt(arr)+", after college starts at "+fmt(cs)+".");
   else C.add(arr,cs-arr,"Reach college and settle in","base");
   cl.forEach(function(c){C.add(c.s,c.e-c.s,c.n,"class",true)});
-  C.add(lt,lm,"Lunch","meal",true);
-  gaps(C,cs,ce).forEach(function(g){if(g[1]-g[0]>=30)C.add(g[0],g[1]-g[0],"Free period: library or revision","free")});
+  if(lu)C.add(lt,lm,"Lunch","meal",true);
+  gaps(C,cs,ce).forEach(function(g){C.add(g[0],g[1]-g[0],"At college","class")});
   if(bb>ce)C.add(ce,bb-ce,"Clubs, library or wait for bus","free");
   C.add(bb,bk,"Bus home","trav");
-  var home=bb+bk;C.add(home,30,"Freshen up and snack","base");
+  C.add(home,30,"Freshen up and snack","base");
   common(C,alarmC,bedC);
   C.B.push({s:bedC,e:alarmC+1440,l:"Sleep",t:"sleep"});
   fill(C,home+30,bedC-30,sh,wo,"Free time");
   var sl=(alarmC+1440-bedC)/60;
   if(sl<7)W.push("You get only "+(Math.round(sl*10)/10)+" hours of sleep. Try going to bed by "+fmt(alarmC+1440-480)+" for 8 hours.");
+  return C};
+  var Cs={};cd.forEach(function(d){Cs[d]=mkC(lun[d]||13*60)});var C=Cs[cd[0]]||mkC(13*60);
   // weekend
   var alarmW=t2m($("ww").value),bedW=bt<alarmW?bt+1440:bt,E=mk();
   E.add(alarmW,30,wa?"Alarm rings: wake up":"Wake up","alarm");
   E.add(alarmW+30,bf,"Breakfast","meal");
   E.add(alarmW+30+bf,60,"Room, laundry and chores","base");
-  E.add(lt,lm,"Lunch","meal",true);
+  if(lu)E.add(13*60,lm,"Lunch","meal",true);
   common(E,alarmW,bedW);
   E.B.push({s:bedW,e:alarmW+1440,l:"Sleep",t:"sleep"});
   fill(E,alarmW,bedW-30,sh,wo,"Free time, friends and hobbies");
-  var first=function(P,t){var x=P.B.filter(function(b){return b.t===t}).sort(function(a,b){return a.s-b.s})[0];return x&&x.s};
+  var first=function(P,t,min){var x=P.B.filter(function(b){return b.t===t&&b.s>=(min||0)}).sort(function(a,b){return a.s-b.s})[0];return x&&x.s};
   var firstClass=cl.length?cl[0].s:cs;
-  var al=function(P,list){return list.filter(function(a){return a[1]!=null})};
-  var AC=al(C,[["Wake-up alarm",alarmC],["Backup alarm",alarmC+5],["Leave home for the bus",bd-walk],["Before first class",firstClass-10],["Before bus home",bb-10],["Study reminder",first(C,"study")],["Wind-down and bedtime reminder",bedC-30]]);
-  var AE=al(E,[["Wake-up alarm",alarmW],["Study reminder",first(E,"study")],["Bedtime reminder",bedW-30]]);
-  S={wa:wa,cd:cd,C:{P:C,al:AC},E:{P:E,al:AE}};
+  var al=function(P,list){return list.filter(function(a){return a[1]!=null}).sort(function(x,y){return x[1]-y[1]})};
+  var AC=al(C,tk.map(function(t){return[t.n+" in 10 minutes",t.s-10]}).concat([["Wake-up alarm",alarmC],["Backup alarm",alarmC+5],["Leave home for the bus",bd-walk],["Before college starts",cs-10],["Before bus home",bb-10],["Study reminder",first(C,"study",home)],["Wind-down and bedtime reminder",bedC-30]]));
+  var AE=al(E,tk.map(function(t){return[t.n+" in 10 minutes",t.s-10]}).concat([["Wake-up alarm",alarmW],["Study reminder",first(E,"study")],["Bedtime reminder",bedW-30]]));
+  S={wa:wa,cd:cd,Cs:Cs,C:{P:C,al:AC},E:{P:E,al:AE}};
   S.info=[$("nm").value.trim()||"Student",[$("yr").value,$("mj").value.trim(),$("dp").value.trim()].filter(Boolean).join(" · ")];
   active=(new Date().getDay()+6)%7;
   render();$("out").scrollIntoView({behavior:"smooth",block:"start"});
@@ -215,14 +244,18 @@ function render(){
   var out=$("out");out.innerHTML="";
   var h=document.createElement("div");h.className="hello";
   var h2=document.createElement("h2");h2.textContent="Hi "+S.info[0]+" 👋";var p=document.createElement("p");p.textContent=S.info[1];
-  h.appendChild(h2);h.appendChild(p);out.appendChild(h);
+  h.appendChild(h2);h.appendChild(p);
+  var qt=document.createElement("p");qt.className="quote";qt.textContent="“"+QUOTES[Math.floor(Date.now()/864e5)%QUOTES.length]+"”";h.appendChild(qt);out.appendChild(h);
   var tabs=document.createElement("div");tabs.className="tabs";tabs.setAttribute("role","tablist");
   DAYS.forEach(function(d,i){var b=document.createElement("button");b.type="button";b.textContent=d.slice(0,3)+(S.cd.indexOf(i)>-1?" 🎓":"");b.setAttribute("role","tab");b.setAttribute("aria-selected",i===active);b.onclick=function(){active=i;render()};tabs.appendChild(b)});
   out.appendChild(tabs);
-  var D=S.cd.indexOf(active)>-1?S.C:S.E,P=D.P;
+  var D=S.cd.indexOf(active)>-1?S.C:S.E,P=S.Cs[active]||D.P;
   var box=document.createElement("div");box.className="al";
   var t=document.createElement("h3");t.textContent="⏰ Set these alarms on your phone";box.appendChild(t);
-  D.al.forEach(function(a){var r=document.createElement("div"),l=document.createElement("span"),b=document.createElement("b");l.textContent=a[0];b.textContent=fmt(a[1]);r.appendChild(l);r.appendChild(b);box.appendChild(r)});
+  D.al.forEach(function(a){var r=document.createElement("div"),l=document.createElement("span"),b=document.createElement("b");l.textContent=a[0];b.textContent=fmt(a[1]);r.appendChild(l);
+    if(/Android/i.test(navigator.userAgent)){var m=((a[1]%1440)+1440)%1440,k=document.createElement("a");k.textContent="Set";k.style.cssText="margin-left:8px;font-weight:700;color:var(--deep)";k.href="intent:#Intent;action=android.intent.action.SET_ALARM;i.android.intent.extra.alarm.HOUR="+Math.floor(m/60)+";i.android.intent.extra.alarm.MINUTES="+(m%60)+";S.android.intent.extra.alarm.MESSAGE="+encodeURIComponent(a[0])+";end";b.appendChild(k)}
+    r.appendChild(b);box.appendChild(r)});
+  var ib=document.createElement("button");ib.type="button";ib.className="ghost";ib.style.marginTop="10px";ib.textContent="Add all alarms to my phone calendar (.ics)";ib.onclick=downloadIcs;box.appendChild(ib);
   if(S.wa)out.appendChild(box);
   var now=new Date(),nm=now.getHours()*60+now.getMinutes(),isToday=active===(now.getDay()+6)%7;
   var ul=document.createElement("ul");ul.className="tl";
@@ -231,15 +264,23 @@ function render(){
     if(isToday&&((nm>=b.s&&nm<b.e)||(nm+1440>=b.s&&nm+1440<b.e)))li.className="now";
     var a=document.createElement("span");a.className="t";a.textContent=fmt(b.s)+" – "+fmt(b.e);
     var c=document.createElement("span"),bo=document.createElement("b"),sm=document.createElement("small");
-    bo.textContent=b.l;sm.textContent=dur(b.e-b.s);c.appendChild(bo);c.appendChild(sm);
+    bo.textContent=(ICON[b.t]?ICON[b.t]+" ":"")+b.l;sm.textContent=dur(b.e-b.s);c.appendChild(bo);c.appendChild(sm);
     li.appendChild(a);li.appendChild(c);ul.appendChild(li)});
   out.appendChild(ul);
   var w=P.W.filter(function(v,i,a){return a.indexOf(v)===i}).slice(0,5);
   if(w.length){var d=document.createElement("div");d.className="tip";d.textContent="Heads up: "+w.join(" ");out.appendChild(d)}
   var n=document.createElement("div");n.className="tip";
-  n.textContent=(S.wa?"A web page cannot ring your alarm by itself, so set these times in your phone's Clock app. ":"")+"The outlined block is what you should be doing right now.";
+  n.textContent=(S.wa?"On Android, tap Set next to a time to open your Clock app with it filled in. On any phone, the calendar button adds repeating reminders. A web page cannot ring alarms silently on its own. ":"")+"The outlined block is what you should be doing right now.";
   out.appendChild(n);
 }
+function downloadIcs(){
+  var BD=["MO","TU","WE","TH","FR","SA","SU"],d0=new Date(),ds=d0.getFullYear()+("0"+(d0.getMonth()+1)).slice(-2)+("0"+d0.getDate()).slice(-2);
+  var cd=S.cd,we=[0,1,2,3,4,5,6].filter(function(i){return cd.indexOf(i)<0});
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Beyond the Bell//EN"],id=0;
+  function ev(list,days){if(!days.length)return;list.forEach(function(a){var m=((a[1]%1440)+1440)%1440,hh=("0"+Math.floor(m/60)).slice(-2),mm=("0"+m%60).slice(-2);
+    L.push("BEGIN:VEVENT","UID:btb"+(id++)+"@beyondthebell","DTSTAMP:"+ds+"T000000Z","DTSTART:"+ds+"T"+hh+mm+"00","DURATION:PT10M","RRULE:FREQ=WEEKLY;BYDAY="+days.map(function(i){return BD[i]}).join(","),"SUMMARY:"+a[0],"BEGIN:VALARM","ACTION:AUDIO","TRIGGER:PT0M","END:VALARM","END:VEVENT")})}
+  ev(S.C.al,cd);ev(S.E.al,we);L.push("END:VCALENDAR");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\r\n")],{type:"text/calendar"}));a.download="beyond-the-bell-alarms.ics";document.body.appendChild(a);a.click();a.remove()}
 $("gen").onclick=generate;
 </script>
 </body>
